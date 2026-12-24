@@ -1,6 +1,7 @@
 from flight_environment import FlightEnvironment
+from path_planner import plan_path
+from trajectory_generator import plan_trajectory, plot_trajectory
 
-env = FlightEnvironment(50)
 start = (1,2,0)
 goal = (18,18,3)
 
@@ -13,33 +14,22 @@ goal = (18,18,3)
 #   - column 3 contains the z-coordinates of all path points
 # This `path` array will be provided to the `env` object for visualization.
 
-path = [[0,0,0],[1,1,1],[2,2,2],[3,3,3]]
+# Random obstacles can cover a fixed endpoint. Retry with a new map if needed.
+for _ in range(20):
+    env = FlightEnvironment(50)
+    if not env.is_collide(start) and not env.is_collide(goal):
+        break
+else:
+    raise RuntimeError("Could not generate a map with free start and goal points.")
+
+path = plan_path(env, start, goal)
 
 # --------------------------------------------------------------------------------------------------- #
 
 
+times, trajectory, method = plan_trajectory(env, path)
+plot_trajectory(times, trajectory, path, method, env)
 env.plot_cylinders(path)
-
-
-# --------------------------------------------------------------------------------------------------- #
-#   Call your trajectory planning algorithm here. The algorithm should
-#   generate a smooth trajectory that passes through all the previously
-#   planned path points.
-#
-#   After generating the trajectory, plot it in a new figure.
-#   The figure should contain three subplots showing the time histories of
-#   x, y, and z respectively, where the horizontal axis represents time (in seconds).
-#
-#   Additionally, you must also plot the previously planned discrete path
-#   points on the same figure to clearly show how the continuous trajectory
-#   follows these path points.
-
-
-
-
-# --------------------------------------------------------------------------------------------------- #
-
-
 
 # You must manage this entire project using Git. 
 # When submitting your assignment, upload the project to a code-hosting platform 
