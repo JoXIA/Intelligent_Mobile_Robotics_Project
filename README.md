@@ -1,6 +1,6 @@
 # 三维 A* 路径搜索与四旋翼轨迹规划
 
-智能移动机器人技术课程作业 2。基于[课程起始代码](https://github.com/sli-zju/Intelligent_Mobile_Robotics_Project)，在 20 × 20 × 5 m 的区域内绕开 50 个随机圆柱，从 (1, 2, 0) 飞至 (18, 18, 3)。
+这是浙江大学智能移动机器人技术（研）课程作业 2。基于[课程起始代码](https://github.com/sli-zju/Intelligent_Mobile_Robotics_Project)，我们需在 20 × 20 × 5 m 的区域内绕开 50 个随机圆柱，从 (1, 2, 0) 飞至 (18, 18, 3)。
 
 ## 安装与运行
 
@@ -42,4 +42,4 @@ python measure.py
 | positions.pdf | 三轴位置与航点 |
 | comparison.pdf | 三种方法的速度、加速度及适用的四阶导数对比 |
 
-本实验验证静态地图下的几何可行性和参考轨迹平滑性。实际飞行还需评估推力限制、离地净空及闭环跟踪误差。
+本实验验证静态地图下的几何可行性和参考轨迹平滑性。
